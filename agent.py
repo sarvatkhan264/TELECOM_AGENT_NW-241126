@@ -23,6 +23,8 @@ load_dotenv()
 # 2. Create LLM
 # ==========================================
 
+groq_api_key = st.secrets.get("GROQ_API_KEY")
+
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature=0,
