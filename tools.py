@@ -14,12 +14,12 @@ from pathlib import Path
 @st.cache_data(show_spinner="Loading FTTH data from AWS S3...")
 def load_ftth_data():
 
-    s3 = boto3.client(
-        "s3",
-        region_name=st.secrets["ap-southeast-2"],
-        aws_access_key_id=st.secrets["AKIA2XXLPHKFSXTC66MY"],
-        aws_secret_access_key=st.secrets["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"]
-    )
+   s3 = boto3.client(
+    "s3",
+    region_name=st.secrets["AWS_DEFAULT_REGION"],
+    aws_access_key_id=st.secrets["AWS_ACCESS_KEY_ID"],
+    aws_secret_access_key=st.secrets["AWS_SECRET_ACCESS_KEY"]
+)
 
     response = s3.get_object(
         Bucket=st.secrets["telecomrag"],
