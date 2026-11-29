@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
+from pathlib import Path
 
 
 # ==========================================
