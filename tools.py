@@ -236,6 +236,11 @@ def show_data(node_olt_code):
 # 12. Test Tools
 # ==========================================
 
+
+# ==========================================
+# 12. Test Tools
+# ==========================================
+
 if __name__ == "__main__":
 
     node_olt_code = "MOF21HUFLE"
@@ -244,30 +249,52 @@ if __name__ == "__main__":
     print("TELECOM TOOL TEST")
     print("==========================================")
 
-    print(
-        "\nSearching:",
-        node_olt_code
-    )
-    # --------------------------------------
-        # Port Status Graph
-        # --------------------------------------
-    
-    fig = create_port_status_graph(
-            node_olt_code
+    print("\nSearching:", node_olt_code)
+
+    # Port Status Graph
+    fig = create_port_status_graph(node_olt_code)
+
+    fig.savefig("port_status.png")
+
+    print("\nGraph created successfully!")
+    print("Saved as: port_status.png")
+
+    # Filtered Records
+    result = get_filtered_data(node_olt_code)
+
+    print("\nTotal records:", len(result))
+
+    # Allocated
+    allocated = count_allocated(node_olt_code)
+    print("Allocated ports:", allocated)
+
+    # Available
+    available = count_available(node_olt_code)
+    print("Available ports:", available)
+
+    # VLAN
+    vlan = count_vlan(node_olt_code)
+    print("Unique VLANs:", vlan)
+
+    # Sample Data
+    print("\nSample records:")
+
+    if result.empty:
+        print("No records found for", node_olt_code)
+
+    else:
+        print(
+            result[
+                [
+                    "NODE_CODE",
+                    "OLT_CODE",
+                    "NODE_OLT_CODE",
+                    "OLT_PORT",
+                    "VLAN_NO",
+                    "STATUS"
+                ]
+            ].head(10).to_string(index=False)
         )
-    
-    fig.savefig(
-            "port_status.png"
-        )
-    
-    print(
-            "\nGraph created successfully!"
-        )
-    
-    print(
-            "Saved as: port_status.png"
-        )
-    
 
     # --------------------------------------
     # Filtered Records
