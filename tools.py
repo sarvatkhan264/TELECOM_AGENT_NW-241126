@@ -10,19 +10,17 @@ from pathlib import Path
 # ==========================================
 # 1. Load FTTH CSV from AWS S3
 # ==========================================
-
-@st.cache_data(show_spinner="Loading FTTH data from AWS S3...")
+@st.cache_data
 def load_ftth_data():
+    s3 = boto3.client(
+        "s3",
+        region_name=st.secrets["AWS_DEFAULT_REGION"],
+        aws_access_key_id=st.secrets["AWS_ACCESS_KEY_ID"],
+        aws_secret_access_key=st.secrets["AWS_SECRET_ACCESS_KEY"]
+    )
 
-   s3 = boto3.client(
-    "s3",
-    region_name=st.secrets["AWS_DEFAULT_REGION"],
-    aws_access_key_id=st.secrets["AWS_ACCESS_KEY_ID"],
-    aws_secret_access_key=st.secrets["AWS_SECRET_ACCESS_KEY"]
-)
-
-   response = s3.get_object(
-        Bucket=st.secrets["telecomrag"],
+    response = s3.get_object(
+        Bucket=st.secrets["S3_BUCKET_NAME"],
         Key="data/FTTH_RESOURCES.csv"
     )
 
@@ -33,11 +31,11 @@ def load_ftth_data():
     )
 
     data.columns = data.columns.str.strip()
-
     return data
 
 
 df = load_ftth_data()
+
 # ==========================================
 # 3. Create NODE_OLT_CODE
 # ==========================================
