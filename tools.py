@@ -13,7 +13,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-CSV_PATH = BASE_DIR /data/"FTTH_RESOURCES.csv"
+CSV_PATH = BASE_DIR /"data"/"FTTH_RESOURCES.csv"
 
 df = pd.read_csv(
     CSV_PATH,
