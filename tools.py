@@ -21,7 +21,7 @@ def load_ftth_data():
     aws_secret_access_key=st.secrets["AWS_SECRET_ACCESS_KEY"]
 )
 
-    response = s3.get_object(
+   response = s3.get_object(
         Bucket=st.secrets["telecomrag"],
         Key="data/FTTH_RESOURCES.csv"
     )
