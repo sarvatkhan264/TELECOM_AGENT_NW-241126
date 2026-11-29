@@ -1,3 +1,5 @@
+import boto3
+import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -6,22 +8,36 @@ from pathlib import Path
 
 
 # ==========================================
-# 1. Load Excel / CSV Data
+# 1. Load FTTH CSV from AWS S3
 # ==========================================
 
-df = pd.read_csv(
-    "data/FTTH_RESOURCES.csv",
-    encoding="cp1252"
-)
+@st.cache_data(show_spinner="Loading FTTH data from AWS S3...")
+def load_ftth_data():
+
+    s3 = boto3.client(
+        "s3",
+        region_name=st.secrets["ap-southeast-2"],
+        aws_access_key_id=st.secrets["AKIA2XXLPHKFSXTC66MY"],
+        aws_secret_access_key=st.secrets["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"]
+    )
+
+    response = s3.get_object(
+        Bucket=st.secrets["telecomrag"],
+        Key="data/FTTH_RESOURCES.csv"
+    )
+
+    data = pd.read_csv(
+        response["Body"],
+        encoding="cp1252",
+        low_memory=False
+    )
+
+    data.columns = data.columns.str.strip()
+
+    return data
 
 
-# ==========================================
-# 2. Clean Column Names
-# ==========================================
-
-df.columns = df.columns.str.strip()
-
-
+df = load_ftth_data()
 # ==========================================
 # 3. Create NODE_OLT_CODE
 # ==========================================
