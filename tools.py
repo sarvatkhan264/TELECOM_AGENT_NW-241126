@@ -8,33 +8,20 @@ from pathlib import Path
 
 
 # ==========================================
-# 1. Load FTTH CSV from AWS S3
+# 1. Load FTTH CSV from GitHub Project
 # ==========================================
-@st.cache_data
-def load_ftth_data():
-    s3 = boto3.client(
-        "s3",
-        region_name=st.secrets["AWS_DEFAULT_REGION"],
-        aws_access_key_id=st.secrets["AWS_ACCESS_KEY_ID"],
-        aws_secret_access_key=st.secrets["AWS_SECRET_ACCESS_KEY"]
-    )
 
-    response = s3.get_object(
-        Bucket=st.secrets["S3_BUCKET_NAME"],
-        Key="data/FTTH_RESOURCES.csv"
-    )
+BASE_DIR = Path(__file__).resolve().parent
 
-    data = pd.read_csv(
-        response["Body"],
-        encoding="cp1252",
-        low_memory=False
-    )
+CSV_PATH =data/ "FTTH_RESOURCES.csv"
 
-    data.columns = data.columns.str.strip()
-    return data
+df = pd.read_csv(
+    CSV_PATH,
+    encoding="cp1252",
+    low_memory=False
+)
 
-
-df = load_ftth_data()
+df.columns = df.columns.str.strip()
 
 # ==========================================
 # 3. Create NODE_OLT_CODE
